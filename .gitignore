@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+.pytest_cache/
+tests/demo_samples/
+release_output/
+*.pdf
+!docs/assets/*
+docs/marketing_materials.md
+docs/assets/video_*check*.png
+docs/assets/demo_assets/
+scripts/make_demo_video.py
