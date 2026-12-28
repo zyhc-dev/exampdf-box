@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import sys
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QDesktopServices, QFont
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -181,6 +181,26 @@ class MainWindow(QMainWindow):
         status_bar = QStatusBar()
         self.setStatusBar(status_bar)
         status_bar.showMessage("纯本地离线引擎就绪 · 零上传、零付费墙、永久免费开源")
+
+        link_style = (
+            "QPushButton { border: none; background: transparent; color: #2563EB; "
+            "font-size: 12px; font-weight: 600; padding: 2px 8px; } "
+            "QPushButton:hover { color: #1D4ED8; text-decoration: underline; }"
+        )
+        btn_site = QPushButton("🌐 更多免费工具与模板(官网) ↗")
+        btn_site.setCursor(Qt.PointingHandCursor)
+        btn_site.setStyleSheet(link_style)
+        btn_site.setToolTip("访问轻效工具箱官网获取更新与全部免费学习/求职模板")
+        btn_site.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://zyhc-dev.github.io/")))
+
+        btn_bili = QPushButton("📺 作者 B 站教程 ↗")
+        btn_bili.setCursor(Qt.PointingHandCursor)
+        btn_bili.setStyleSheet(link_style)
+        btn_bili.setToolTip("前往 B 站查看使用视频与新工具上新通知")
+        btn_bili.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://space.bilibili.com/357812388")))
+
+        status_bar.addPermanentWidget(btn_site)
+        status_bar.addPermanentWidget(btn_bili)
 
     def _show_status(self, message: str) -> None:
         self.statusBar().showMessage(message, 8000)
